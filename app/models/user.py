@@ -14,3 +14,4 @@ class User(Base):
 
     documents = relationship("Document", back_populates="user")
     chat_sessions = relationship("ChatSession", back_populates="user")
+    refresh_tokens = relationship("RefreshToken", back_populates="user")
