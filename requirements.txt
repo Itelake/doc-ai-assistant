@@ -16,3 +16,4 @@ PyPDF2
 email-validator
 bcrypt
 python-multipart
+tiktoken

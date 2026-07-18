@@ -5,7 +5,7 @@ from app.database import get_db
 from app.models import User, Document
 from app.schemas import DocumentResponse
 from app.services import get_current_user
-from app.services.document_service import extract_text, save_document
+from app.services.document_service import extract_text, save_document, split_into_chunks, save_chunks
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 
@@ -18,6 +18,10 @@ async def upload_document(
 ):
     text = await extract_text(file)
     document = await save_document(db, current_user.id, file.filename, text)
+
+    chunks = split_into_chunks(text)
+    await save_chunks(db, document.id, chunks)
+
     return document
 
 
