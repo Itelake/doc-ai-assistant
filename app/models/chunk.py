@@ -9,6 +9,6 @@ class DocumentChunk(Base):
     id = Column(Integer, primary_key=True)
     document_id = Column(Integer, ForeignKey("documents.id"), nullable=False)
     content = Column(Text, nullable=False)
-    embedding = Column(Vector(1536))  
+    embedding = Column(Vector(1024))  
 
     document = relationship("Document", back_populates="chunks")

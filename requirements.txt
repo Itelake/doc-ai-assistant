@@ -17,3 +17,4 @@ email-validator
 bcrypt
 python-multipart
 tiktoken
+voyageai
