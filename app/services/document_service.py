@@ -4,6 +4,7 @@ from fastapi import UploadFile, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import Document
 import tiktoken
+from app.services.embedding_service import embed_texts
 
 
 ALLOWED_EXTENSIONS = {".pdf", ".txt"}
@@ -108,5 +109,10 @@ def split_into_chunks(text: str, chunk_size: int = 500, overlap: int = 75) -> li
 async def save_chunks(db: AsyncSession, document_id: int, chunks: list[str]) -> None:
     from app.models import DocumentChunk
 
-    db.add_all([DocumentChunk(document_id=document_id, content=chunk) for chunk in chunks])
+    embeddings = embed_texts(chunks, input_type="document")
+
+    db.add_all([
+        DocumentChunk(document_id=document_id, content=chunk, embedding=embedding)
+        for chunk, embedding in zip(chunks, embeddings)
+    ])
     await db.commit()
