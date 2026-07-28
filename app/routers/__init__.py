@@ -1,3 +1,3 @@
-from . import auth
+from . import auth, documents, chat
 
-__all__ = ["auth", "documents"]
+__all__ = ["auth", "documents", "chat"]
